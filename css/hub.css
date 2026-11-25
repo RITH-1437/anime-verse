@@ -1,4 +1,4 @@
-/* Anime Verse hub — neutral "multiverse" theme so each universe's own colour leads. */
+/* Anime Verse hub: neutral "multiverse" theme so each universe's own colour leads. */
 :root {
   --bg: #07070d; --panel: rgba(18, 18, 30, .72); --line: rgba(255, 255, 255, .09); --line-2: rgba(255, 255, 255, .18);
   --text: #eceef8; --soft: #a7abc4; --faint: #6f7392;

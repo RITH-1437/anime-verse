@@ -1,4 +1,4 @@
-# Anime Verse — Universe Hub
+# Anime Verse: Universe Hub
 
 The portal at **https://rith-1437.github.io/anime-verse/** (repo [anime-verse](https://github.com/RITH-1437/anime-verse)) that links to every Anime Verse site:
 

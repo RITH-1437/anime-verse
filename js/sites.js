@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ANIME VERSE HUB — the list of universes.
+   ANIME VERSE HUB: the list of universes.
    To add a new website: copy one block below, change the values, add a
    cover image to assets/covers/, and commit. Nothing else needs editing.
 
@@ -37,7 +37,7 @@ window.HUB_SITES = [
     stats: [[25, "Characters"], [12, "Monarchs & Rulers"], [10, "Shadows"], [65, "Relationships"]],
     pages: [["Dashboard", "index.html"], ["Archive", "archive.html"], ["Hunters", "hunters.html"], ["Timeline", "timeline.html"], ["Shadow Network", "network.html"]],
   },
-  /* Example of a future site — set status to "live" and fill in url once it exists:
+  /* Example of a future site: set status to "live" and fill in url once it exists:
   {
     id: "one-piece-verse", title: "One Piece Verse", sub: "Grand Line Log",
     url: "https://rith-1437.github.io/one-piece-verse/", status: "soon", accent: "#e63946",
