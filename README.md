@@ -1,6 +1,6 @@
 # Anime Verse — Universe Hub
 
-The root portal at **https://rith-1437.github.io/** that links to every Anime Verse site:
+The portal at **https://rith-1437.github.io/anime-verse/** (repo [anime-verse](https://github.com/RITH-1437/anime-verse)) that links to every Anime Verse site:
 
 | Universe | Live site | Repo |
 |---|---|---|
@@ -11,9 +11,12 @@ Static HTML/CSS/JS, no build step. Open `index.html` locally or serve the folder
 
 ## How GitHub Pages fits together
 
-This folder must be pushed to a repository named exactly **`RITH-1437.github.io`**. GitHub serves that repo at the
-domain root, and every other repo with Pages enabled keeps its own path underneath it
-(`/naruto-verse/`, `/solo-leveling-verse/`). The sites stay in separate repos and don't need to change.
+Every repo with Pages enabled is served under `https://rith-1437.github.io/<repo>/`, so the hub lives at
+`/anime-verse/` next to `/naruto-verse/` and `/solo-leveling-verse/`. The sites stay in separate repos and
+don't need to change. The hub links to them with absolute URLs, so it works from any address.
+
+To serve the hub at the bare domain `https://rith-1437.github.io/` instead, push this folder to a repo
+named exactly `RITH-1437.github.io`.
 
 ## Adding a new universe
 
