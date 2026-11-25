@@ -34,7 +34,7 @@ window.HUB_SITES = [
     accent: "#8b5cf6",
     genre: ["Hunters", "Dark fantasy", "Manhwa"],
     blurb: "Hunters, Monarchs, the Shadow Army, gates and weapons, with a world timeline, a hunter database and the Shadow Network relationship map. Anime-safe by default.",
-    stats: [[24, "Characters"], [12, "Monarchs & Rulers"], [10, "Shadows"], [64, "Relationships"]],
+    stats: [[25, "Characters"], [12, "Monarchs & Rulers"], [10, "Shadows"], [65, "Relationships"]],
     pages: [["Dashboard", "index.html"], ["Archive", "archive.html"], ["Hunters", "hunters.html"], ["Timeline", "timeline.html"], ["Shadow Network", "network.html"]],
   },
   /* Example of a future site — set status to "live" and fill in url once it exists:
