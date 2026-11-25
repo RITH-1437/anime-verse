@@ -14,7 +14,7 @@ a { color: inherit; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.top, main, .foot { position: relative; z-index: 1; width: min(1180px, 100% - 32px); margin: 0 auto; }
+.top, main { position: relative; z-index: 1; width: min(1180px, 100% - 32px); margin: 0 auto; }
 
 .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/1 var(--display); letter-spacing: 3px; }
@@ -43,7 +43,7 @@ h1 span { background: linear-gradient(90deg, var(--warm), #ff4d8d 45%, var(--coo
 .chips button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #0b0b14; }
 .chips button[aria-pressed="true"] i { color: #555; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 24px; }
+.grid { margin-bottom: 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 24px; }
 .card { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); backdrop-filter: blur(10px); transition: transform .25s ease, border-color .25s, box-shadow .25s; animation: rise .6s calc(var(--i) * 90ms) both; }
 .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--a) 16%, transparent), transparent 60%); opacity: 0; transition: opacity .3s; }
 .card:hover { border-color: color-mix(in srgb, var(--a) 60%, transparent); box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--a) 55%, transparent); }
@@ -84,7 +84,6 @@ h2 a { text-decoration: none; }
 
 .empty { margin: 30px 0; text-align: center; color: var(--soft); }
 .empty button { margin-left: 6px; padding: 5px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: #fff; }
-.foot { padding: 60px 0 34px; text-align: center; font-size: 12.5px; color: var(--faint); }
 
 @media (max-width: 640px) {
   .hero { padding: 26px 0 22px; }
