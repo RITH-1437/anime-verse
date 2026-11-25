@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Verse — Universe Hub</title>
+  <meta name="description" content="One portal for every Anime Verse encyclopedia: Naruto Verse, Solo Leveling Verse and more to come.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Anime Verse home">
+      <img src="assets/icons/favicon.svg" alt="" width="34" height="34">
+      <span>ANIME <b>VERSE</b></span>
+    </a>
+    <a class="gh" href="https://github.com/RITH-1437" target="_blank" rel="noopener">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Universe hub</p>
+      <h1>Choose your <span>universe</span></h1>
+      <p class="lead">Interactive fan encyclopedias of characters, powers, timelines and relationship maps.
+        Pick a world to enter it. New universes appear here as they're built.</p>
+      <div class="hero-stats" id="hero-stats"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter universes">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search universes…" autocomplete="off" aria-label="Search universes">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Status"></div>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>No universe matches that search. <button type="button" id="reset">Clear</button></p>
+  </main>
+
+  <footer class="foot">
+    <p>Fan-made, non-commercial projects. All series and characters belong to their respective creators.</p>
+  </footer>
+
+  <script src="js/sites.js"></script>
+  <script src="js/hub.js"></script>
+</body>
+</html>
