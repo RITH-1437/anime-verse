@@ -4,8 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anime Verse | Universe Hub</title>
-  <meta name="description" content="One portal for every Anime Verse encyclopedia: Naruto Verse, Solo Leveling Verse and more to come.">
+  <meta name="description" content="One portal for every Anime Verse fan encyclopedia: Naruto, Solo Leveling, Jujutsu Kaisen, Mashle and more. Characters, powers, timelines and relationship maps.">
   <meta name="theme-color" content="#07070d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://rith-1437.github.io/anime-verse/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anime Verse">
+  <meta property="og:title" content="Anime Verse | Universe Hub">
+  <meta property="og:description" content="Interactive fan encyclopedias of characters, powers, timelines and relationship maps. Pick a universe to enter it.">
+  <meta property="og:url" content="https://rith-1437.github.io/anime-verse/">
+  <meta property="og:image" content="https://rith-1437.github.io/anime-verse/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anime Verse: covers of every universe in the hub">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +27,7 @@
   <link rel="stylesheet" href="css/hub.css">
 </head>
 <body>
+  <a class="skip" href="#universes">Skip to universes</a>
   <canvas id="stars" aria-hidden="true"></canvas>
 
   <header class="top">
@@ -20,28 +35,49 @@
       <img src="assets/icons/favicon.svg" alt="" width="34" height="34">
       <span>ANIME <b>VERSE</b></span>
     </a>
-    <a class="gh" href="https://github.com/RITH-1437" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="gh" href="https://github.com/RITH-1437" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow">Universe hub</p>
-      <h1>Choose your <span>universe</span></h1>
+      <h1 id="hero-title">Choose your <span>universe</span></h1>
       <p class="lead">Interactive fan encyclopedias of characters, powers, timelines and relationship maps.
         Pick a world to enter it. New universes appear here as they're built.</p>
-      <div class="hero-stats" id="hero-stats"></div>
+      <dl class="hero-stats" id="hero-stats"></dl>
     </section>
 
-    <section class="toolbar" aria-label="Filter universes">
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search universes…" autocomplete="off" aria-label="Search universes">
-      </label>
-      <div class="chips" id="chips" role="group" aria-label="Status"></div>
-    </section>
+    <section id="universes" class="universes" aria-labelledby="universes-title" tabindex="-1">
+      <h2 id="universes-title" class="sr">Universes</h2>
+      <form class="toolbar" role="search" aria-label="Find a universe" onsubmit="return false">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr" for="q">Search universes</label>
+          <input id="q" type="search" placeholder="Search universes…" autocomplete="off" spellcheck="false" aria-describedby="result-count">
+          <kbd class="hint" aria-hidden="true">/</kbd>
+        </div>
+        <div class="filters">
+          <div class="chips" id="chips" role="group" aria-label="Status"></div>
+          <label class="sort"><span class="sr">Sort by</span>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="az">A to Z</option>
+              <option value="characters">Most characters</option>
+            </select>
+          </label>
+        </div>
+        <div class="chips tags-filter" id="tags" role="group" aria-label="Genre"></div>
+      </form>
 
-    <section class="grid" id="grid" aria-live="polite"></section>
-    <p class="empty" id="empty" hidden>No universe matches that search. <button type="button" id="reset">Clear</button></p>
+      <p class="count" id="result-count" role="status" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden><span id="empty-msg">No universe matches that search.</span> <button type="button" id="reset">Clear filters</button></p>
+      <noscript><p class="empty">The universe list needs JavaScript. Direct links:
+        <a href="https://rith-1437.github.io/naruto-verse/">Naruto Verse</a>,
+        <a href="https://rith-1437.github.io/solo-leveling-verse/">Solo Leveling Verse</a>,
+        <a href="https://rith-1437.github.io/jujutsu-kaisen-verse/">Jujutsu Kaisen Verse</a>,
+        <a href="https://rith-1437.github.io/mashle-verse/">Mashle Verse</a>.</p></noscript>
+    </section>
   </main>
 
   <script src="js/sites.js"></script>

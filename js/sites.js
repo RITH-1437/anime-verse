@@ -21,8 +21,8 @@ window.HUB_SITES = [
     accent: "#ff8a3d",
     genre: ["Ninja", "Shonen", "Lineage"],
     blurb: "Every shinobi, Tailed Beast and legendary weapon of the Naruto-verse, plus the interactive Lineage Scroll of bloodlines, teams and reincarnations.",
-    stats: [[98, "Characters"], [10, "Tailed Beasts"], [17, "Weapons"], [119, "Relationships"]],
-    pages: [["Character Archive", "index.html"], ["Lineage Scroll", "scroll.html"]],
+    stats: [[101, "Characters"], [10, "Tailed Beasts"], [17, "Weapons"], [163, "Relationships"]],
+    pages: [["Character Archive", "index.html"], ["Lineage Scroll", "html/scroll.html"]],
   },
   {
     id: "solo-leveling-verse",
@@ -34,8 +34,8 @@ window.HUB_SITES = [
     accent: "#8b5cf6",
     genre: ["Hunters", "Dark fantasy", "Manhwa"],
     blurb: "Hunters, Monarchs, the Shadow Army, gates and weapons, with a world timeline, a hunter database and the Shadow Network relationship map. Anime-safe by default.",
-    stats: [[25, "Characters"], [12, "Monarchs & Rulers"], [10, "Shadows"], [65, "Relationships"]],
-    pages: [["Dashboard", "index.html"], ["Archive", "archive.html"], ["Hunters", "hunters.html"], ["Timeline", "timeline.html"], ["Shadow Network", "network.html"]],
+    stats: [[29, "Characters"], [12, "Monarchs & Rulers"], [13, "Shadows"], [86, "Relationships"]],
+    pages: [["Dashboard", "index.html"], ["Archive", "html/archive.html"], ["Hunters", "html/hunters.html"], ["Timeline", "html/timeline.html"], ["Shadow Network", "html/network.html"]],
   },
   {
     id: "jujutsu-kaisen-verse",
@@ -47,8 +47,8 @@ window.HUB_SITES = [
     accent: "#ff2e63",
     genre: ["Curses", "Dark supernatural", "Shonen"],
     blurb: "Sorcerers, curses, cursed techniques and Domain Expansions, with a Special Grade database, clan family trees, a relationship map and the story through the Shibuya Incident. Anime-safe by default.",
-    stats: [[45, "Characters"], [20, "Techniques"], [6, "Domains"], [64, "Relationships"]],
-    pages: [["Dashboard", "index.html"], ["Archive", "archive.html"], ["Grades", "grades.html"], ["Techniques", "techniques.html"], ["Domains", "domains.html"], ["Clans", "clans.html"], ["Relationships", "network.html"], ["Timeline", "timeline.html"]],
+    stats: [[67, "Characters"], [34, "Techniques"], [12, "Domains"], [123, "Relationships"]],
+    pages: [["Dashboard", "index.html"], ["Archive", "html/archive.html"], ["Grades", "html/grades.html"], ["Techniques", "html/techniques.html"], ["Domains", "html/domains.html"], ["Clans", "html/clans.html"], ["Relationships", "html/network.html"], ["Timeline", "html/timeline.html"]],
   },
   {
     id: "mashle-verse",
@@ -60,8 +60,8 @@ window.HUB_SITES = [
     accent: "#e6c36f",
     genre: ["Magic academy", "Comedy", "Shonen"],
     blurb: "Easton students, the eight Divine Visionaries and every magic on record, with a Magic Mark gallery, a facts-only character comparison and a relationship map. Anime-safe by default.",
-    stats: [[21, "Characters"], [8, "Divine Visionaries"], [14, "Magic"], [20, "Relationships"]],
-    pages: [["Dashboard", "index.html"], ["Archive", "archive.html"], ["Divine Visionaries", "visionaries.html"], ["Magic", "magic.html"], ["Magic Marks", "marks.html"], ["Compare", "compare.html"], ["Relationships", "network.html"], ["Timeline", "timeline.html"]],
+    stats: [[37, "Characters"], [8, "Divine Visionaries"], [33, "Magic"], [48, "Relationships"]],
+    pages: [["Dashboard", "index.html"], ["Archive", "html/archive.html"], ["Divine Visionaries", "html/visionaries.html"], ["Magic", "html/magic.html"], ["Magic Marks", "html/marks.html"], ["Compare", "html/compare.html"], ["Relationships", "html/network.html"], ["Timeline", "html/timeline.html"]],
   },
   /* Example of a future site: set status to "live" and fill in url once it exists:
   {
