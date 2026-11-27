@@ -20,8 +20,8 @@ window.HUB_SITES = [
     status: "live",
     accent: "#ff8a3d",
     genre: ["Ninja", "Shonen", "Lineage"],
-    blurb: "Every shinobi, Tailed Beast and legendary weapon of the Naruto-verse, plus the interactive Lineage Scroll of bloodlines, teams and reincarnations.",
-    stats: [[101, "Characters"], [10, "Tailed Beasts"], [17, "Weapons"], [163, "Relationships"]],
+    blurb: "Every shinobi, Tailed Beast, legendary weapon and Dōjutsu eye of the Naruto-verse, plus the interactive Lineage Scroll of bloodlines, teams and reincarnations.",
+    stats: [[107, "Characters"], [10, "Tailed Beasts"], [18, "Weapons"], [168, "Relationships"]],
     pages: [["Character Archive", "index.html"], ["Lineage Scroll", "html/scroll.html"]],
   },
   {
