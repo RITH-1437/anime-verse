@@ -21,7 +21,7 @@ window.HUB_SITES = [
     accent: "#ff8a3d",
     genre: ["Ninja", "Shonen", "Lineage"],
     blurb: "Every shinobi, Tailed Beast, legendary weapon, Dōjutsu eye, colossal summon and Kekkei Genkai of the Naruto-verse, plus the interactive Lineage Scroll of bloodlines, teams and reincarnations.",
-    stats: [[107, "Characters"], [10, "Tailed Beasts"], [18, "Weapons"], [168, "Relationships"]],
+    stats: [[116, "Characters"], [10, "Tailed Beasts"], [18, "Weapons"], [172, "Relationships"]],
     pages: [["Character Archive", "index.html"], ["Lineage Scroll", "html/scroll.html"]],
   },
   {
