@@ -124,6 +124,11 @@ h3 a { text-decoration: none; }
   .tags-filter button { flex: none; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Smallest phones: the four hero stats wrap instead of pushing the page sideways. */
+@media (max-width: 400px) {
+  .hero-stats { flex-wrap: wrap; gap: 14px 22px; }
+  .hero-stats dt { font-size: 10.5px; letter-spacing: 1px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
