@@ -28,7 +28,8 @@ named exactly `RITH-1437.github.io`.
 4. Add the site to the table above and to the `<noscript>` link list in `index.html` (shown when JavaScript is off).
 5. Optional: `python tools/make_og.py` rebuilds the social preview image `assets/og.jpg` with the new cover (needs Pillow).
 6. Run `python tools/check_hub.py`. It fails if a cover, README row or local link is missing.
-7. Commit and push. The card, search, status and genre filters, sort and hero totals update automatically.
+7. Run `node tools/build_search_index.js` to refresh the cross-universe search (`js/search-index.js`). Re-run it whenever any site's data changes; it reads the sibling site folders and leaves out spoiler (`sp: "m"`) records.
+8. Commit and push. The card, search, status and genre filters, sort and hero totals update automatically.
 
 The hero totals add up the `Characters` and `Relationships` entries of each live site's `stats`, so keep those labels exact.
 
@@ -51,6 +52,7 @@ js/sites.js       ← the list of universes (the only file you edit to add a sit
 js/hub.js         renders cards, search, filters, sort, count-up stats, starfield
 assets/covers/    one cover per site, named <id>.webp
 assets/og.jpg     1200×630 link preview image (Open Graph)
-tools/            check_hub.py (sanity checks), make_og.py (rebuilds og.jpg)
+tools/            check_hub.py (sanity checks), make_og.py (rebuilds og.jpg),
+                  build_search_index.js (search across every universe)
 .nojekyll         serve files as-is on GitHub Pages
 ```

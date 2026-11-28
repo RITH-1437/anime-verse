@@ -49,11 +49,11 @@
 
     <section id="universes" class="universes" aria-labelledby="universes-title" tabindex="-1">
       <h2 id="universes-title" class="sr">Universes</h2>
-      <form class="toolbar" role="search" aria-label="Find a universe" onsubmit="return false">
+      <form class="toolbar" role="search" aria-label="Search every universe" onsubmit="return false">
         <div class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="sr" for="q">Search universes</label>
-          <input id="q" type="search" placeholder="Search universes…" autocomplete="off" spellcheck="false" aria-describedby="result-count">
+          <label class="sr" for="q">Search universes, characters and powers</label>
+          <input id="q" type="search" placeholder="Search universes, characters, powers…" autocomplete="off" spellcheck="false" aria-describedby="result-count">
           <kbd class="hint" aria-hidden="true">/</kbd>
         </div>
         <div class="filters">
@@ -69,6 +69,10 @@
         <div class="chips tags-filter" id="tags" role="group" aria-label="Genre"></div>
       </form>
 
+      <section class="xsearch" id="xsearch" aria-labelledby="xsearch-title" hidden>
+        <h2 id="xsearch-title">Characters &amp; powers <span id="xsearch-count"></span></h2>
+        <div class="xs-groups" id="xs-groups"></div>
+      </section>
       <p class="count" id="result-count" role="status" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
       <p class="empty" id="empty" hidden><span id="empty-msg">No universe matches that search.</span> <button type="button" id="reset">Clear filters</button></p>
@@ -81,6 +85,7 @@
   </main>
 
   <script src="js/sites.js"></script>
+  <script src="js/search-index.js"></script>
   <script src="js/hub.js"></script>
 </body>
 </html>

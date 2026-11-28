@@ -108,9 +108,69 @@
     $("#sort").value = state.sort;
     const filtered = shown !== sites.length;
     $("#result-count").textContent = filtered ? `Showing ${shown} of ${plural(sites.length, "universe", "universes")}` : `${plural(sites.length, "universe", "universes")}`;
-    $("#empty").hidden = shown > 0;
+    const found = crossSearch(terms);
+    $("#empty").hidden = shown > 0 || found > 0;   // a character hit is a result even when no universe card matches
+    if (!shown && found) $("#result-count").textContent = `No universe is named that, but ${plural(found, "character or power matches", "characters and powers match")}.`;
     syncURL(terms.join(" "));
   }
+
+  /* ---------- search inside every universe (js/search-index.js, built by tools/build_search_index.js) ---------- */
+  const INDEX = Array.isArray(window.HUB_INDEX) ? window.HUB_INDEX : [];
+  const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const siteById = new Map(live.map((s) => [s.id, s]));
+  const accentOf = (s) => (/^#[\da-f]{6}$/i.test(s.accent || "") ? s.accent : "#7c8cff");
+  const rows = INDEX.filter((r) => siteById.has(r[0])).map((r) => ({
+    site: r[0], kind: r[1], name: r[2], alt: r[3], sub: r[4], link: r[5], img: r[6], color: r[7],
+    n: fold(r[2]), hay: fold([r[2], r[3], r[4], r[1]].join(" "))
+  }));
+  const PER_SITE = 6;
+  let groups = new Map();
+
+  const PEOPLE = new Set(["Shinobi", "Character", "Hunter", "Monarch", "Tailed Beast", "Cursed Spirit"]);
+  function score(r, terms, q) {
+    if (!terms.every((t) => r.hay.includes(t))) return -1;
+    const person = PEOPLE.has(r.kind) ? 15 : 0;
+    if (r.n === q) return 100 + person;
+    if (r.n.startsWith(q) || r.n.split(/[\s\-·'()]+/).some((w) => w.startsWith(terms[0]))) return 70 + person;
+    if (r.n.includes(q)) return 40 + person;
+    return 10 + person;   // matched an other-language name, title or kind
+  }
+  function itemHtml(r) {
+    const s = siteById.get(r.site);
+    const ini = r.name.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase();
+    return `<li><a class="xs-item" href="${esc(join(s.url, r.link))}">
+      <span class="xs-av" style="--c:${esc(r.color || accentOf(s))}" aria-hidden="true">${esc(ini)}${r.img ? `<img src="${esc(join(s.url, r.img))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
+      <span class="xs-txt"><b>${esc(r.name)}</b><small>${esc(r.kind)}${r.sub ? ` · ${esc(r.sub)}` : ""}</small></span></a></li>`;
+  }
+  function crossSearch(rawTerms) {
+    const terms = rawTerms.map(fold), q = terms.join(" ");
+    const box = $("#xsearch");
+    groups = new Map();
+    if (q.length < 2 || !rows.length) { box.hidden = true; return 0; }
+    const hits = rows.map((r) => [r, score(r, terms, q)]).filter(([, s]) => s >= 0)
+      .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([r]) => r);
+    box.hidden = !hits.length;
+    if (!hits.length) return 0;
+    hits.forEach((r) => { if (!groups.has(r.site)) groups.set(r.site, []); groups.get(r.site).push(r); });
+    $("#xsearch-count").textContent = `· ${hits.length} in ${plural(groups.size, "universe", "universes")}`;
+    $("#xs-groups").innerHTML = [...groups].map(([id, list]) => {
+      const s = siteById.get(id), more = list.length - PER_SITE;
+      return `<section class="xs-group" style="--a:${accentOf(s)}" aria-label="${esc(s.title)}">
+        <h3><a href="${esc(s.url)}">${esc(s.title)}</a> <span>${list.length}</span></h3>
+        <ul>${list.slice(0, PER_SITE).map(itemHtml).join("")}</ul>
+        ${more > 0 ? `<button type="button" class="xs-more" data-more="${esc(id)}">Show ${more} more</button>` : ""}
+      </section>`;
+    }).join("");
+    return hits.length;
+  }
+  $("#xs-groups").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-more]"); if (!b) return;
+    const ul = b.previousElementSibling;
+    ul.insertAdjacentHTML("beforeend", (groups.get(b.dataset.more) || []).slice(PER_SITE).map(itemHtml).join(""));
+    const first = ul.children[PER_SITE] && ul.children[PER_SITE].querySelector("a");
+    b.hidden = true;
+    if (first) first.focus();
+  });
 
   /* Keep the current view in the URL (?q=&status=&genre=&sort=) so it can be shared or bookmarked. */
   function syncURL(q) {
