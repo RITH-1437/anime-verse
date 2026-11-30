@@ -1,6 +1,11 @@
 .DS_Store
 Thumbs.db
 node_modules/
+__pycache__/
+*.pyc
+.venv/
+*.log
+tmp/
 
 # --- Secrets: never commit (added by projects audit 2026-11-28) ---
 .env
