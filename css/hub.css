@@ -64,10 +64,10 @@ h1 span { background: linear-gradient(90deg, var(--warm), #ff4d8d 45%, var(--coo
 .count { margin: 4px 0 14px; font-size: 13px; color: var(--faint); }
 
 .grid { margin-bottom: 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 24px; }
-.card { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); backdrop-filter: blur(10px); transition: transform .25s ease, border-color .25s, box-shadow .25s; animation: rise .6s calc(var(--i) * 90ms) both; }
+.card { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--a) 4%, rgba(22, 22, 36, .78)), var(--panel)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 46px -20px rgba(0, 0, 0, .85); backdrop-filter: blur(10px); transition: transform .25s ease, border-color .25s, box-shadow .25s; animation: rise .6s calc(var(--i) * 90ms) both; }
 .settled .card { animation: none; }
 .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--a) 16%, transparent), transparent 60%); opacity: 0; transition: opacity .3s; }
-.card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--a) 60%, transparent); box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--a) 55%, transparent); }
+.card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--a) 60%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 64px -20px color-mix(in srgb, var(--a) 60%, transparent); }
 .card:hover::after, .card:focus-within::after { opacity: 1; }
 .card.soon .cover { filter: grayscale(.6) brightness(.7); }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
@@ -75,7 +75,7 @@ h1 span { background: linear-gradient(90deg, var(--warm), #ff4d8d 45%, var(--coo
 .cover { position: relative; min-height: 280px; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--a) 45%, #000), #0b0b14); }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .6s ease; }
 .card:hover .cover img, .card:focus-within .cover img { transform: scale(1.06); }
-.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, rgba(7, 7, 13, .55)); }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 13, .38) 0%, transparent 32%, transparent 65%, rgba(7, 7, 13, .6) 100%), linear-gradient(90deg, transparent 58%, rgba(7, 7, 13, .62)); }
 .mono { position: absolute; inset: 0; display: grid; place-items: center; font: 700 64px/1 var(--display); color: rgba(255, 255, 255, .25); }
 .cover img ~ .mono { display: none; }
 .badge { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 0; border: 0; border-radius: 0; background: none; text-shadow: 0 2px 8px rgba(0, 0, 0, .9); font: 600 11.5px/1.4 var(--body); letter-spacing: .5px; }
@@ -113,7 +113,7 @@ h3 a { text-decoration: none; }
 .xsearch h2 { margin: 0 0 12px; font: 700 20px/1.2 var(--display); letter-spacing: 1.5px; text-transform: uppercase; }
 .xsearch h2 span { color: var(--faint); font: 500 13px/1 var(--body); letter-spacing: 0; text-transform: none; }
 .xs-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
-.xs-group { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); backdrop-filter: blur(6px); }
+.xs-group { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, color-mix(in srgb, var(--a) 6%, var(--panel)), var(--panel)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 36px -18px rgba(0, 0, 0, .8); backdrop-filter: blur(6px); }
 .xs-group h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; font: 700 17px/1.2 var(--display); letter-spacing: 1px; }
 .xs-group h3 a { text-decoration: none; color: var(--a); }
 .xs-group h3 a:hover { text-decoration: underline; }
