@@ -8,6 +8,7 @@ The portal at **https://rith-1437.github.io/anime-verse/** (repo [anime-verse](h
 | Solo Leveling Verse | https://rith-1437.github.io/solo-leveling-verse/ | [solo-leveling-verse](https://github.com/RITH-1437/solo-leveling-verse) |
 | Jujutsu Kaisen Verse | https://rith-1437.github.io/jujutsu-kaisen-verse/ | [jujutsu-kaisen-verse](https://github.com/RITH-1437/jujutsu-kaisen-verse) |
 | Mashle Verse | https://rith-1437.github.io/mashle-verse/ | [mashle-verse](https://github.com/RITH-1437/mashle-verse) |
+| Black Clover Verse | https://rith-1437.github.io/black-clover-verse/ | [black-clover-verse](https://github.com/RITH-1437/black-clover-verse) |
 
 Static HTML/CSS/JS, no build step. Open `index.html` locally or serve the folder.
 

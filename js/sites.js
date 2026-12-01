@@ -63,6 +63,19 @@ window.HUB_SITES = [
     stats: [[37, "Characters"], [8, "Divine Visionaries"], [33, "Magic"], [48, "Relationships"]],
     pages: [["Dashboard", "index.html"], ["Archive", "html/archive.html"], ["Divine Visionaries", "html/visionaries.html"], ["Magic", "html/magic.html"], ["Magic Marks", "html/marks.html"], ["Compare", "html/compare.html"], ["Relationships", "html/network.html"], ["Timeline", "html/timeline.html"]],
   },
+  {
+    id: "black-clover-verse",
+    title: "Black Clover Verse",
+    sub: "Grimoires & Magic Knights",
+    url: "https://rith-1437.github.io/black-clover-verse/",
+    repo: "https://github.com/RITH-1437/black-clover-verse",
+    status: "live",
+    accent: "#e8c56a",
+    genre: ["Magic knights", "Grimoires", "Shonen"],
+    blurb: "The nine Magic Knight squads, the Wizard King, the elves, devils and spirits of Black Clover, with a magic-attribute explorer, a grimoire gallery, a facts-only comparison and a relationship map. Anime-safe by default.",
+    stats: [[37, "Characters"], [9, "Captains"], [29, "Magic"], [54, "Relationships"]],
+    pages: [["Dashboard", "index.html"], ["Archive", "html/archive.html"], ["Magic Knights", "html/captains.html"], ["Magic", "html/magic.html"], ["Grimoires", "html/grimoires.html"], ["Compare", "html/compare.html"], ["Relationships", "html/network.html"], ["Timeline", "html/timeline.html"]],
+  },
   /* Example of a future site: set status to "live" and fill in url once it exists:
   {
     id: "one-piece-verse", title: "One Piece Verse", sub: "Grand Line Log",

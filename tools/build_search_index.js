@@ -77,6 +77,11 @@ const ENGINE = {
   "mashle-verse": [
     ["characters", "Character", ["characters"]], ["magic", "Magic", ["magic"]],
     ["creatures", "Magical Creature", ["creatures"]], ["orgs", "Organization", ["academy", "backgrounds"]]
+  ],
+  "black-clover-verse": [
+    ["characters", "Character", ["characters"]], ["magic", "Magic", ["magic"]],
+    ["devils", "Devil", ["devils", "creatures"]], ["spirits", "Spirit", ["spirits", "creatures"]],
+    ["orgs", "Organization", ["squads", "backgrounds"]]
   ]
 };
 for (const [site, types] of Object.entries(ENGINE)) {
