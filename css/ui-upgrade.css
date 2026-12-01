@@ -1,0 +1,71 @@
+/* ==========================================================================
+   ANIME VERSE HUB — family UI upgrade layer (presentation only)
+
+   Loaded after css/hub.min.css. Additive and fully reversible: delete this
+   file and remove its <link> from the HTML heads to restore the original.
+   Keeps the neutral multiverse identity; each universe site has its own file.
+   ========================================================================== */
+
+:root {
+  --u-ease: cubic-bezier(.2, .7, .2, 1);
+  --u-accent: var(--warm);
+  --u-focus: #ffffff; /* white ring keeps 7:1 contrast on every card colour */
+}
+
+/* ---------------------------------------------------- 1. typography rhythm */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, .section-title, .hero h1, .eyebrow, .kicker { text-wrap: balance; }
+.lead, .blurb { text-wrap: pretty; }
+
+/* --------------------------------------------- 2. consistent keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--u-focus);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------- 3. interaction feedback polish */
+.gh, .chips button, .sort select, .pages a, .repo, .xs-item, .xs-more,
+.empty button, .btn, .enter {
+  transition: color .18s var(--u-ease), background-color .18s var(--u-ease),
+              border-color .18s var(--u-ease), box-shadow .18s var(--u-ease),
+              transform .18s var(--u-ease);
+}
+.gh:active, .chips button:active, .pages a:active, .xs-more:active,
+.enter:active, .btn:active { transform: translateY(1px); }
+
+/* subtle lift + deeper elevation on the universe cards */
+.card { transition: transform .25s var(--u-ease), border-color .25s var(--u-ease), box-shadow .25s var(--u-ease); }
+.card:hover, .card:focus-within { transform: translateY(-4px); }
+.xs-group { transition: transform .2s var(--u-ease), border-color .2s var(--u-ease), box-shadow .2s var(--u-ease); }
+.xs-group:hover { transform: translateY(-2px); }
+
+/* -------------------------------------------------- 4. layout safety net */
+img, svg, video, canvas { max-width: 100%; }
+.grid > *, .xs-groups > * { min-width: 0; }
+
+/* ------------------------------------------------------- 5. touch targets */
+@media (max-width: 640px) {
+  .gh, .chips button, .sort select, .xs-more, .empty button { min-height: 40px; }
+  .tags-filter button { min-height: 34px; }
+}
+
+/* ------------------------------------- 6. motion & high-contrast safeguards */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .card, .xs-group, .gh, .chips button, .sort select, .enter { border: 1px solid CanvasText; }
+  .chips button[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
